@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Test Page</title>
+  <style>
+    body {
+      margin: 0;
+      background: red;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    .background-image {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .box {
+      position: relative;
+      z-index: 1;
+      margin: 40px auto;
+      padding: 20px;
+      width: fit-content;
+      background: #0009;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <img src="image.jpg" class="background-image">
+
+  <audio id="sound" src="sound.mp3" loop></audio>
+
+  <script>
+    const sound = document.getElementById("sound");
+
+    // Browsers require a user gesture before playing audio.
+    document.addEventListener("click", () => {
+      sound.play().catch(() => {});
+    }, { once: true });
+
+    // Try opening two copies when the page loads.
+    // Browser popup settings may block these.
+    window.addEventListener("load", () => {
+      window.open(window.location.href, "_blank");
+      window.open(window.location.href, "_blank");
+      window.open(window.location.href, "_blank");
+      window.open(window.location.href, "_blank");
+      window.open(window.location.href, "_blank");
+      window.open(window.location.href, "_blank");
+      window.open(window.location.href, "_blank");
+      window.open(window.location.href, "_blank");
+    });
+  </script>
+
+</body>
+</html>
